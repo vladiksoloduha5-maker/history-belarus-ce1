@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>История Беларуси | ЦЭ 2026 - Интерактивная платформа</title>
+    <meta name="description" content="67 личностей, 100+ событий, тесты для подготовки к ЦЭ">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏛️</text></svg>">
+</head>
+<body>
+    <!-- Фон -->
+    <div class="bg-animation">
+        <div class="stars"></div>
+        <div class="particles"></div>
+        <div class="light-orbs">
+            <div class="light-orb"></div>
+            <div class="light-orb"></div>
+            <div class="light-orb"></div>
+            <div class="light-orb"></div>
+            <div class="light-orb"></div>
+        </div>
+        <div class="shooting-star"></div>
+        <div class="shooting-star"></div>
+        <div class="shooting-star"></div>
+    </div>
+
+    <!-- Навигация -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+                <span class="logo-icon">🏛️</span>
+                <span class="logo-text">История Беларуси</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home">Главная</a></li>
+                <li><a href="#timeline">Хронология</a></li>
+                <li><a href="#leaders">Лидеры</a></li>
+                <li><a href="#flashcards">Карточки</a></li>
+                <li><a href="#quiz">Тесты</a></li>
+                <li><a href="#stats">Достижения</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="nav-btn" id="searchBtn" title="Поиск (Ctrl+K)">🔍</button>
+                <button class="nav-btn" id="themeToggle" title="Тема">🌙</button>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+        </div>
+    </nav>
+
+    <!-- Поиск -->
+    <div class="search-overlay" id="searchOverlay">
+        <div class="search-container">
+            <div class="search-header">
+                <h3>🔍 Поиск</h3>
+                <button class="search-close" id="searchClose">✕</button>
+            </div>
+            <input type="text" class="search-input" id="searchInput" placeholder="Введите запрос...">
+            <div class="search-hints">
+                <span class="hint-tag" data-search="Скорина">Скорина</span>
+                <span class="hint-tag" data-search="ВКЛ">ВКЛ</span>
+                <span class="hint-tag" data-search="1514">1514</span>
+                <span class="hint-tag" data-search="война">Война</span>
+            </div>
+            <div class="search-results" id="searchResults"></div>
+        </div>
+    </div>
+
+    <!-- Главная -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">🎓 ЦЭ 2026</div>
+            <h1 class="hero-title">
+                <span class="title-line">История Беларуси</span>
+                <span class="title-line highlight">в контексте</span>
+                <span class="title-line">всемирной истории</span>
+            </h1>
+            <p class="hero-subtitle">67 личностей • 100+ событий • 30 тестов</p>
+            
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number" id="statLeaders">0</span>
+                    <span class="stat-label">Личностей</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="statEvents">0</span>
+                    <span class="stat-label">Событий</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="statQuestions">0</span>
+                    <span class="stat-label">Вопросов</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="statStreak">0</span>
+                    <span class="stat-label">Дней подряд</span>
+                </div>
+            </div>
+            
+            <div class="hero-buttons">
+                <a href="#timeline" class="btn btn-primary">📖 Изучать</a>
+                <a href="#quiz" class="btn btn-secondary">📝 Тест</a>
+                <a href="#flashcards" class="btn btn-gold">🃏 Карточки</a>
+            </div>
+            
+            <div class="hero-features">
+                <div class="feature-tag">✨ Анимация</div>
+                <div class="feature-tag">📊 Прогресс</div>
+                <div class="feature-tag">🏆 Достижения</div>
+            </div>
+            
+            <div class="scroll-indicator" onclick="document.getElementById('timeline').scrollIntoView({behavior: 'smooth'})">
+                <span>↓</span>
+                <p>Листайте вниз</p>
+            </div>
+        </div>
+        
+        <div class="hero-visual">
+            <div class="timeline-globe">
+                <div class="globe-ring ring-1"></div>
+                <div class="globe-ring ring-2"></div>
+                <div class="globe-ring ring-3"></div>
+                <div class="globe-ring ring-4"></div>
+                <div class="globe-core"></div>
+            </div>
+            <div class="floating-elements">
+                <span class="float-item" style="--delay: 0s; top: 10%; left: 10%;">📜</span>
+                <span class="float-item" style="--delay: -2s; top: 20%; right: 15%;">👑</span>
+                <span class="float-item" style="--delay: -4s; bottom: 25%; left: 20%;">⚔️</span>
+                <span class="float-item" style="--delay: -6s; bottom: 15%; right: 10%;">🏰</span>
+                <span class="float-item" style="--delay: -8s; top: 50%; left: 5%;">🎭</span>
+                <span class="float-item" style="--delay: -10s; top: 35%; right: 5%;">📚</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Уведомления -->
+    <div class="notification-container" id="notificationContainer"></div>
+
+    <!-- Хронология -->
+    <section id="timeline" class="timeline-section">
+        <div class="container">
+            <h2 class="section-title">⚜ Хронология ⚜</h2>
+            
+            <div class="timeline-filters">
+                <button class="filter-btn active" data-filter="all">Все</button>
+                <button class="filter-btn" data-filter="ancient">Древность</button>
+                <button class="filter-btn" data-filter="medieval">Средневековье</button>
+                <button class="filter-btn" data-filter="renaissance">Возрождение</button>
+                <button class="filter-btn" data-filter="modern">Новое время</button>
+                <button class="filter-btn" data-filter="contemporary">Новейшее</button>
+            </div>
+
+            <div class="timeline" id="timelineContainer"></div>
+        </div>
+    </section>
+
+    <!-- Лидеры -->
+    <section id="leaders" class="leaders-section">
+        <div class="container">
+            <h2 class="section-title">⚜ Личности ⚜</h2>
+            
+            <div class="leaders-controls">
+                <input type="text" class="search-leaders" id="leadersSearch" placeholder="Поиск личности...">
+            </div>
+            
+            <div class="leaders-grid" id="leadersGrid"></div>
+        </div>
+    </section>
+
+    <!-- Карточки -->
+    <section id="flashcards" class="flashcards-section">
+        <div class="container">
+            <h2 class="section-title">⚜ Карточки ⚜</h2>
+            
+            <div class="flashcards-controls">
+                <button class="btn btn-primary" onclick="startFlashcards()">Начать</button>
+            </div>
+            
+            <div class="flashcards-container" id="flashcardsContainer" style="display: none;">
+                <div class="flashcard" id="currentFlashcard" onclick="flipCard()">
+                    <div class="flashcard-front">
+                        <div class="flashcard-question" id="flashcardQuestion"></div>
+                        <p style="color: var(--text-muted); margin-top: 1rem; font-size: 0.9rem;">👆 Нажмите чтобы перевернуть</p>
+                    </div>
+                    <div class="flashcard-back">
+                        <div class="flashcard-answer" id="flashcardAnswer"></div>
+                    </div>
+                </div>
+                <div class="flashcard-actions">
+                    <button class="btn btn-secondary" onclick="nextCard()">➡️ Следующая</button>
+                    <button class="btn btn-primary" onclick="markAsKnown()">✅ Знаю</button>
+                </div>
+                <div class="flashcard-progress">
+                    <span id="flashcardCounter">1/10</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Тесты -->
+    <section id="quiz" class="quiz-section">
+        <div class="container">
+            <h2 class="section-title">⚜ Тесты ⚜</h2>
+            
+            <div class="quiz-start" id="quizStart">
+                <div class="quiz-icon">📝</div>
+                <h3>Готовы проверить знания?</h3>
+                <p>30 вопросов по истории Беларуси</p>
+                <div class="quiz-modes">
+                    <button class="btn btn-primary" onclick="startQuiz('easy')">🟢 Лёгкий</button>
+                    <button class="btn btn-gold" onclick="startQuiz('medium')">🟡 Средний</button>
+                    <button class="btn btn-secondary" onclick="startQuiz('hard')">🔴 Сложный</button>
+                </div>
+                <div class="quiz-stats-preview">
+                    <span>🏆 Рекорд: <b id="quizBestScore">0</b>/30</span>
+                </div>
+            </div>
+
+            <div class="quiz-content" id="quizContent" style="display: none;">
+                <div class="quiz-header">
+                    <div class="quiz-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                    </div>
+                    <div class="quiz-info">
+                        <span id="questionCounter">1/30</span>
+                        <span id="scoreCounter">0</span>
+                        <span id="timerCounter">⏱️ 00:00</span>
+                    </div>
+                </div>
+
+                <div class="question-card" id="questionCard">
+                    <div class="question-text" id="questionText"></div>
+                    <div class="answers-grid" id="answersGrid"></div>
+                    <div class="question-actions">
+                        <button class="btn btn-secondary" onclick="skipQuestion()">⏭️ Пропустить</button>
+                        <button class="btn btn-gold" onclick="useHint()">💡 Подсказка</button>
+                    </div>
+                </div>
+
+                <div class="quiz-result" id="quizResult" style="display: none;">
+                    <div class="result-icon" id="resultIcon">🏆</div>
+                    <h3 id="resultTitle"></h3>
+                    <div class="result-score" id="resultScore"></div>
+                    <div class="result-stats">
+                        <div class="result-stat">
+                            <span>✅ Правильно:</span>
+                            <span id="correctCount">0</span>
+                        </div>
+                        <div class="result-stat">
+                            <span>❌ Ошибки:</span>
+                            <span id="wrongCount">0</span>
+                        </div>
+                        <div class="result-stat">
+                            <span>⏱️ Время:</span>
+                            <span id="timeTaken">00:00</span>
+                        </div>
+                    </div>
+                    <p id="resultMessage"></p>
+                    <div class="result-actions">
+                        <button class="btn btn-primary" onclick="restartQuiz()">🔄 Заново</button>
+                        <button class="btn btn-secondary" onclick="shareResult()">📤 Поделиться</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Достижения -->
+    <section id="stats" class="stats-section">
+        <div class="container">
+            <h2 class="section-title">⚜ Достижения ⚜</h2>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">📚</div>
+                    <div class="stat-value" id="totalLeaders">67</div>
+                    <div class="stat-label">Личностей</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📜</div>
+                    <div class="stat-value" id="totalEvents">100+</div>
+                    <div class="stat-label">Событий</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🏆</div>
+                    <div class="stat-value" id="bestScoreDisplay">0</div>
+                    <div class="stat-label">Рекорд</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⭐</div>
+                    <div class="stat-value" id="favoritesCountDisplay">0</div>
+                    <div class="stat-label">Избранное</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">💎</div>
+                    <div class="stat-value" id="xpPoints">0</div>
+                    <div class="stat-label">Опыт</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🔥</div>
+                    <div class="stat-value" id="currentStreak">0</div>
+                    <div class="stat-label">Дней подряд</div>
+                </div>
+            </div>
+            
+            <div class="progress-section">
+                <h3>📊 Прогресс</h3>
+                <div class="progress-container">
+                    <div class="progress-info">
+                        <span>Изучено личностей</span>
+                        <span id="progressPercent">0%</span>
+                    </div>
+                    <div class="progress-bar-large">
+                        <div class="progress-fill-large" id="progressFillLarge"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Подвал -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>🏛️ История Беларуси</h4>
+                    <p>Интерактивная платформа для подготовки к ЦЭ</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Разделы</h4>
+                    <ul>
+                        <li><a href="#timeline">Хронология</a></li>
+                        <li><a href="#leaders">Лидеры</a></li>
+                        <li><a href="#flashcards">Карточки</a></li>
+                        <li><a href="#quiz">Тесты</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Помощь</h4>
+                    <ul>
+                        <li><a href="#" onclick="showNotification('Ctrl+K: Поиск', 'info')">⌨️ Горячие клавиши</a></li>
+                        <li><a href="#" onclick="showNotification('Версия 3.0', 'info')">ℹ️ О сайте</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 ЦЭ по истории Беларуси 🇧🇾</p>
+                <p class="footer-note">Сделано с ❤️</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Кнопки -->
+    <button class="scroll-to-top" id="scrollToTop" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">↑</button>
+    <button class="quick-help-btn" id="quickHelpBtn" onclick="showNotification('Ctrl+K: Поиск | Esc: Закрыть', 'info')">⌨️</button>
+
+    <script src="script.js"></script>
+</body>
+</html>
